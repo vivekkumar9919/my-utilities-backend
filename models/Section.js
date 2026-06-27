@@ -2,7 +2,8 @@ const mongoose = require('mongoose');
 
 const itemSchema = new mongoose.Schema({
   label: { type: String, required: true },
-  value: { type: String, required: true }
+  value: { type: String, required: true },
+  tag: { type: String, trim: true }
 });
 
 const sectionSchema = new mongoose.Schema({
@@ -19,6 +20,10 @@ const sectionSchema = new mongoose.Schema({
     type: String,
     default: 'General',
     trim: true
+  },
+  order: {
+    type: Number,
+    default: 0
   },
   items: [itemSchema]
 }, { timestamps: true });
